@@ -24,7 +24,7 @@ Dictation, voice control, picking speakers, volume per app, grabbing text off th
 2. Type `cd` and a space. Drag the folder into the window. Press Enter.
 3. Run `python3 install.py --check`. It only looks.
 4. Run `python3 install.py`. The build takes a few minutes.
-5. If a window asks for Apple's command line tools, press Install. Run step 4 again after that.
+5. If a window asks for Apple's command line tools at step 3 or 4, press Install. Run that step again after that.
 6. Run `open ~/Applications/Notch.app`
 7. Like it? Click its icon in the menu bar and turn on Start with the Mac.
 
