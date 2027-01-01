@@ -1,0 +1,6 @@
+{"areas": {
+  "work": {"name": "Work", "color": "#0A84FF"},
+  "club": {"name": "Club", "color": "#BF5AF2"},
+  "school": {"name": "School", "color": "#FF9F0A"},
+  "gym": {"name": "Gym", "color": "#FF453A"},
+  "ai": {"name": "AI", "color": "#30D158"}}}

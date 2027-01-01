@@ -1,0 +1,7 @@
+target/
+__pycache__/
+.env
+config.json
+capture_config.json
+phone_config.json
+.DS_Store

@@ -1,0 +1,198 @@
+/* apple-ui kit v1. Built from the notch design language plus Apple HIG,
+   Liquid Glass and motion research. Copy this file next to the page, then add page styles on top.
+   Rules live in ../SKILL.md. Numbers come from references/*.md. */
+
+/* ---------- 1. Tokens ---------- */
+:root{
+  color-scheme:light dark;
+  /* type. Inter is the notch font, SF is used where the OS has it */
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --font-display:"Inter Display","Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;
+  --mono:"Geist Mono","SF Mono",ui-monospace,Consolas,monospace;
+
+  /* spacing, 4pt base, 8pt rhythm. Notch pad is 18 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --pad:18px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+
+  /* corners. Concentric rule, outer = inner + padding. Card 28 = 10 + 18 */
+  --r-xs:6px; --r-sm:8px; --r-inner:10px; --r-md:14px; --r-card:28px; --r-sheet:34px; --r-pill:999px;
+
+  /* light, system grouped colours (iOS 13 to 18 classic values) */
+  --bg:#F2F2F7;            /* systemGroupedBackground */
+  --bg-2:#FFFFFF;          /* secondarySystemGroupedBackground, cards */
+  --bg-3:#F2F2F7;          /* tertiary, wells inside cards */
+  --label:#000000;
+  --label-2:rgba(60,60,67,.60);
+  --label-3:rgba(60,60,67,.30);
+  --label-4:rgba(60,60,67,.18);
+  --fill:rgba(120,120,128,.20);
+  --fill-2:rgba(120,120,128,.16);
+  --fill-3:rgba(118,118,128,.12);
+  --fill-4:rgba(116,116,128,.08);
+  --sep:rgba(60,60,67,.29);
+  --sep-opaque:#C6C6C8;
+
+  --blue:#007AFF; --green:#34C759; --red:#FF3B30; --orange:#FF9500; --yellow:#FFCC00;
+  --pink:#FF2D55; --purple:#AF52DE; --indigo:#5856D6; --teal:#30B0C7; --cyan:#32ADE6;
+  --mint:#00C7BE; --brown:#A2845E; --gray:#8E8E93;
+  --tint:var(--blue);
+
+  /* shadows, soft and wide, never hard edges */
+  --shadow-card:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
+  --shadow-float:0 10px 30px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.08);
+
+  /* glass (light). Notch "more glossy, middle ground" adapted to light pages */
+  --glass-tint:rgba(246,246,248,.62);
+  --glass-blur:blur(18px) saturate(180%) brightness(1.04);
+  --glass-rim:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.35) 30%,rgba(255,255,255,.18) 60%,rgba(255,255,255,.85));
+  --glass-dome:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.55),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 60%);
+
+  /* motion. Notch shape spring k260 zeta .82, about 1% overshoot */
+  --spring:linear(0,.07,.217,.384,.543,.678,.785,.865,.922,.96,.984,.999,1.006,1.009,1.009,1.009,1.007,1.005,1.004,1.003,1.002,1.001,1.001,1,1);
+  --spring-d:600ms;
+  /* SwiftUI .snappy (duration .5, bounce .15) and .smooth (bounce 0), computed, run them over 800ms */
+  --snappy:linear(0,.079,.235,.406,.563,.693,.794,.868,.92,.955,.977,.991,.998,1.002,1.004,1.004,1.004,1.003,1.002,1.002,1.001,1.001,1,1,1);
+  --smooth:linear(0,.077,.22,.374,.513,.63,.723,.795,.849,.89,.92,.942,.958,.97,.979,.985,.989,.992,.994,.996,.997,.998,.999,.999,1);
+  --curve-d:800ms;
+  --ease-out:cubic-bezier(.215,.61,.355,1);   /* notch face fade, ease out cubic */
+  --fade:350ms; --fast:160ms;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000000; --bg-2:#1C1C1E; --bg-3:#2C2C2E;
+  --label:#FFFFFF; --label-2:rgba(235,235,245,.60); --label-3:rgba(235,235,245,.30); --label-4:rgba(235,235,245,.16);
+  --fill:rgba(120,120,128,.36); --fill-2:rgba(120,120,128,.32); --fill-3:rgba(118,118,128,.24); --fill-4:rgba(118,118,128,.18);
+  --sep:rgba(84,84,88,.65); --sep-opaque:#38383A;
+  --blue:#0A84FF; --green:#30D158; --red:#FF453A; --orange:#FF9F0A; --yellow:#FFD60A;
+  --pink:#FF375F; --purple:#BF5AF2; --indigo:#5E5CE6; --teal:#40C8E0; --cyan:#64D2FF; --mint:#63E6E2; --brown:#AC8E68; --gray:#8E8E93;
+  --shadow-card:0 0 0 .5px rgba(255,255,255,.06);
+  --shadow-float:0 10px 30px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.08);
+  --glass-tint:rgba(18,20,26,.55);
+  --glass-rim:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 30%,rgba(255,255,255,.06) 60%,rgba(255,255,255,.35));
+  --glass-dome:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(255,255,255,0) 60%);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#000000; --bg-2:#1C1C1E; --bg-3:#2C2C2E;
+  --label:#FFFFFF; --label-2:rgba(235,235,245,.60); --label-3:rgba(235,235,245,.30); --label-4:rgba(235,235,245,.16);
+  --fill:rgba(120,120,128,.36); --fill-2:rgba(120,120,128,.32); --fill-3:rgba(118,118,128,.24); --fill-4:rgba(118,118,128,.18);
+  --sep:rgba(84,84,88,.65); --sep-opaque:#38383A;
+  --blue:#0A84FF; --green:#30D158; --red:#FF453A; --orange:#FF9F0A; --yellow:#FFD60A;
+  --pink:#FF375F; --purple:#BF5AF2; --indigo:#5E5CE6; --teal:#40C8E0; --cyan:#64D2FF; --mint:#63E6E2; --brown:#AC8E68; --gray:#8E8E93;
+  --shadow-card:0 0 0 .5px rgba(255,255,255,.06);
+  --shadow-float:0 10px 30px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.08);
+  --glass-tint:rgba(18,20,26,.55);
+  --glass-rim:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 30%,rgba(255,255,255,.06) 60%,rgba(255,255,255,.35));
+  --glass-dome:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(255,255,255,0) 60%);
+}
+
+/* ---------- 2. Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--label);font-family:var(--font);font-size:17px;line-height:1.47;
+  letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"cv11","ss01","ss03"}   /* Inter: single storey a off, open digits, closer to SF */
+h1,h2,h3,h4{margin:0;font-family:var(--font-display);text-wrap:balance;color:var(--label)}
+p{margin:0;text-wrap:pretty}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--tint) 55%,transparent);outline-offset:2px;border-radius:inherit}
+::selection{background:color-mix(in srgb,var(--tint) 28%,transparent)}
+
+/* ---------- 3. Type scale (iOS Dynamic Type, Large size, with SF tracking) ---------- */
+.t-hero{font:700 clamp(40px,6vw,64px)/1.05 var(--font-display);letter-spacing:-.03em}
+.t-large{font:700 34px/41px var(--font-display);letter-spacing:-.022em}   /* Large Title 34 */
+.t-title1{font:700 28px/34px var(--font-display);letter-spacing:-.02em}
+.t-title2{font:700 22px/28px var(--font-display);letter-spacing:-.017em}
+.t-title3{font:600 20px/25px var(--font-display);letter-spacing:-.015em}
+.t-headline{font:600 17px/22px var(--font);letter-spacing:-.011em}
+.t-body{font:400 17px/22px var(--font);letter-spacing:-.011em}
+.t-callout{font:400 16px/21px var(--font);letter-spacing:-.01em}
+.t-sub{font:400 15px/20px var(--font);letter-spacing:-.009em}
+.t-foot{font:400 13px/18px var(--font);letter-spacing:-.003em}
+.t-cap1{font:400 12px/16px var(--font)}
+.t-cap2{font:500 11px/13px var(--font);letter-spacing:.005em}
+.t-eyebrow{font:600 12px/16px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--label-2)}
+.t-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","cv11"}
+.t-2{color:var(--label-2)} .t-3{color:var(--label-3)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* ---------- 4. Surfaces ---------- */
+.card{background:var(--bg-2);border-radius:var(--r-card);padding:var(--pad);box-shadow:var(--shadow-card);min-width:0}
+.well{background:var(--bg-3);border-radius:var(--r-inner);padding:var(--s3) var(--s4)}
+@supports (corner-shape:squircle){
+  .card,.well,.btn,.glass,.seg,.sheet{corner-shape:squircle}
+  /* squircle reads smaller, so bump radii about 1.3x */
+  .card{border-radius:calc(var(--r-card)*1.3)} .well{border-radius:calc(var(--r-inner)*1.3)}
+}
+
+/* Liquid Glass. Only for the floating layer (nav, toolbars, toasts, sheet bars). Never on content, never glass on glass */
+.glass{position:relative;isolation:isolate;background:var(--glass-dome),var(--glass-tint);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--shadow-float),inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 6px rgba(255,255,255,.09)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;
+  background:var(--glass-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--bg-2)}}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--bg-2);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-contrast:more){.glass{background:var(--bg-2)}.glass::after{background:var(--label-3)}}
+
+/* ---------- 5. Controls ---------- */
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:36px;padding:0 16px;border-radius:var(--r-pill);font:600 15px/1 var(--font);letter-spacing:-.009em;white-space:nowrap;
+  background:var(--tint);color:#fff;transition:transform var(--spring-d) var(--spring),background-color var(--fast),opacity var(--fast);
+  -webkit-tap-highlight-color:transparent;user-select:none}
+.btn:hover{background:color-mix(in srgb,var(--tint) 88%,#000)}
+.btn:active{transform:scale(.96);transition-duration:90ms}
+.btn.gray{background:var(--fill-3);color:var(--tint)}
+.btn.gray:hover{background:var(--fill-2)}
+.btn.tinted{background:color-mix(in srgb,var(--tint) 15%,transparent);color:var(--tint)}
+.btn.plain{background:none;color:var(--tint);padding:0 8px}
+.btn.plain:hover{background:var(--fill-4)}
+.btn.lg{min-height:50px;padding:0 22px;font-size:17px}
+.btn.sm{min-height:28px;padding:0 12px;font-size:13px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed;transform:none}
+
+/* segmented control */
+.seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--fill-3);gap:0;position:relative}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:7px;font:500 13px/1.2 var(--font);color:var(--label);transition:background-color var(--fast)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--bg-2);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+
+/* switch, 51 x 31 */
+.switch{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;cursor:pointer;margin:0;transition:background-color 250ms}
+.switch::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;
+  box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06);transition:transform var(--spring-d) var(--spring)}
+.switch:checked{background:var(--green)} .switch:checked::before{transform:translateX(20px)}
+
+/* chips and badges */
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--r-pill);background:var(--fill-3);font:500 13px/1 var(--font);color:var(--label-2);white-space:nowrap}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--fill-3);font:600 12px/1 var(--font);color:var(--label-2);font-variant-numeric:tabular-nums}
+
+/* inset grouped list */
+.list{background:var(--bg-2);border-radius:var(--r-inner);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 16px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.row.hov:hover{background:var(--fill-4)}
+.chev{width:8px;height:13px;color:var(--label-3);flex:none}
+
+/* progress */
+.meter{height:6px;border-radius:3px;background:var(--fill-3);overflow:hidden;display:flex}
+.meter>span{display:block;height:100%;border-radius:inherit;transition:width var(--spring-d) var(--spring)}
+
+/* page dots */
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--label-3)}
+.dots i[aria-current="true"]{background:var(--label)}
+
+/* toast. Floats on glass, rises with a spring */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;translate:-50% 0;
+  padding:12px 18px;border-radius:var(--r-pill);font:600 15px/1.2 var(--font);max-width:calc(100% - 32px);
+  animation:rise var(--spring-d) var(--spring) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(6px)}to{opacity:1;transform:none}}
+.enter{animation:pop var(--spring-d) var(--spring) both}
+
+/* ---------- 6. Motion safety ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}
+}
